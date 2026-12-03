@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Modal from '../components/Modal';
+import QuoteCalculator from '../components/QuoteCalculator';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -235,10 +236,7 @@ export default function Stock() {
 
       {activeTab === 'cotizacion' && (
         <div className="tab-content active">
-          <section className="card form-panel">
-            <h2 className="panel__title">Calculadora de Presupuestos</h2>
-            <p style={{ color: 'var(--color-text-muted)' }}>Módulo de cotización rápida en desarrollo con componentes React.</p>
-          </section>
+          <QuoteCalculator materials={materials} />
         </div>
       )}
 

@@ -3,17 +3,31 @@ import React, { useState } from 'react';
 export default function Projects() {
   const [filter, setFilter] = useState('en-curso');
 
-  const [projects] = useState([
-    { id: 'p1', name: 'Estructura Galpón Depósito', client: 'Logística del Valle S.A.', status: 'en-curso', progress: 65, start: '01/08/26', end: '30/09/26', budget: 3450000 },
-    { id: 'p2', name: 'Portón Corredizo Automatizado', client: 'Martín Gómez', status: 'en-curso', progress: 40, start: '10/08/26', end: '25/08/26', budget: 780000 },
-    { id: 'p3', name: 'Lote 350 Bicleteros Urbanos', client: 'Municipio / Obra Pública', status: 'finalizados', progress: 100, start: '15/06/26', end: '30/07/26', budget: 5120000 },
-    { id: 'p4', name: 'Escalera Caracol Perfil U', client: 'Estudio Arq. Romero', status: 'presupuestos', progress: 0, start: 'A definir', end: 'A definir', budget: 1250000 }
-  ]);
+  const [projects, setProjects] = useState(() => {
+    const defaultProjects = [
+      { id: 'p1', name: 'Estructura Galpón Depósito', client: 'Logística del Valle S.A.', status: 'en-curso', progress: 65, start: '01/08/26', end: '30/09/26', budget: 3450000 },
+      { id: 'p2', name: 'Portón Corredizo Automatizado', client: 'Martín Gómez', status: 'en-curso', progress: 40, start: '10/08/26', end: '25/08/26', budget: 780000 },
+      { id: 'p3', name: 'Lote 350 Bicleteros Urbanos', client: 'Municipio / Obra Pública', status: 'finalizados', progress: 100, start: '15/06/26', end: '30/07/26', budget: 5120000 },
+      { id: 'p4', name: 'Escalera Caracol Perfil U', client: 'Estudio Arq. Romero', status: 'presupuestos', progress: 0, start: 'A definir', end: 'A definir', budget: 1250000 }
+    ];
+
+    const saved = localStorage.getItem('taller_proyectos');
+    if (!saved) return defaultProjects;
+
+    const parsed = JSON.parse(saved);
+    return parsed.length > 0 ? parsed : defaultProjects;
+  });
 
   const filteredProjects = projects.filter((p) => p.status === filter);
 
   const formatBudget = (val) =>
     new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 0 }).format(val);
+
+  const handleDeleteProject = (id) => {
+    const updatedProjects = projects.filter((p) => p.id !== id);
+    setProjects(updatedProjects);
+    localStorage.setItem('taller_proyectos', JSON.stringify(updatedProjects));
+  };
 
   return (
     <main className="dashboard-content">
@@ -65,6 +79,18 @@ export default function Projects() {
                   <div className="progress-bar__fill" style={{ width: `${p.progress}%` }}></div>
                 </div>
               </div>
+
+              {p.status === 'presupuestos' && (
+                <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'flex-end' }}>
+                  <button
+                    type="button"
+                    className="btn btn--text-danger"
+                    onClick={() => handleDeleteProject(p.id)}
+                  >
+                    🗑️ Eliminar presupuesto
+                  </button>
+                </div>
+              )}
             </article>
           ))
         )}
