@@ -22,7 +22,7 @@ export default function Sidebar({ currentScreen, setScreen, ownerName, shopName 
               <button
                 className={`nav-item ${currentScreen === item.id ? 'active' : ''}`}
                 onClick={() => setScreen(item.id)}
-                style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
+                style={{ width: '100%', textAlign: 'left', border: 'none', cursor: 'pointer' }}
               >
                 {item.label}
               </button>
