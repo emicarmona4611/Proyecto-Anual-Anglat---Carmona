@@ -1,0 +1,6 @@
+[
+  { "id": "1", "nombre": "Tubo estructural 40x40x1.6", "unidad": "Barra 6m", "stock": 14, "minimo": 5, "precio": 28500 },
+  { "id": "2", "nombre": "Perfil ángulo 1\" x 1/8\"", "unidad": "Barra 6m", "stock": 2, "minimo": 6, "precio": 14200 },
+  { "id": "3", "nombre": "Chapa lisa BWG 18 (1.2mm)", "unidad": "Hoja 1x2m", "stock": 8, "minimo": 3, "precio": 45000 },
+  { "id": "4", "nombre": "Aluminio 6061 estructural", "unidad": "Barra 6m", "stock": 5, "minimo": 2, "precio": 32000 }
+]

@@ -1,0 +1,24 @@
+### 1. Crear material (POST)
+POST http://localhost:3000/api/materiales
+Content-Type: application/json
+
+{
+  "nombre": "Ángulo 3mm",
+  "categoria": "Ángulos",
+  "precio": 12000,
+  "stock": 15
+}
+
+### 2. Editar material (PUT)
+PUT http://localhost:3000/api/materiales/3
+Content-Type: application/json
+
+{
+  "nombre": "Ángulo 3mm",
+  "categoria": "Ángulos",
+  "precio": 13500,
+  "stock": 20
+}
+
+### 3. Eliminar material (DELETE)
+DELETE http://localhost:3000/api/materiales/3

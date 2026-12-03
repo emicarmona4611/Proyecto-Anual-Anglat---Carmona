@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "nombre": "Caño estructural 40x40x2mm",
+    "categoria": "Caños",
+    "precio": 18500,
+    "stock": 25
+  },
+  {
+    "id": 2,
+    "nombre": "Planchuela 5mm",
+    "categoria": "Planchuelas",
+    "precio": 9200,
+    "stock": 40
+  },
+  {
+    "id": 4,
+    "nombre": "Ángulo 3mm",
+    "categoria": "Ángulos",
+    "precio": 12000,
+    "stock": 15
+  },
+  {
+    "id": 5,
+    "nombre": "Caño 50x50",
+    "categoria": "6mts",
+    "precio": 6000,
+    "stock": 10
+  }
+]
