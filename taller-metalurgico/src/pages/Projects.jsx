@@ -23,10 +23,37 @@ export default function Projects() {
   const formatBudget = (val) =>
     new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 0 }).format(val);
 
+  const saveAndSetProjects = (updatedList) => {
+    setProjects(updatedList);
+    localStorage.setItem('taller_proyectos', JSON.stringify(updatedList));
+  };
+
+  // Eliminar presupuesto
   const handleDeleteProject = (id) => {
     const updatedProjects = projects.filter((p) => p.id !== id);
-    setProjects(updatedProjects);
-    localStorage.setItem('taller_proyectos', JSON.stringify(updatedProjects));
+    saveAndSetProjects(updatedProjects);
+  };
+
+  // Aprobar presupuesto -> pasa a "en-curso"
+  const handleApproveProject = (id) => {
+    const updatedProjects = projects.map((p) =>
+      p.id === id ? { ...p, status: 'en-curso', progress: 0 } : p
+    );
+    saveAndSetProjects(updatedProjects);
+  };
+
+  // Editar porcentaje de avance (si llega a 100%, pasa a "finalizados")
+  const handleProgressChange = (id, newProgress) => {
+    const value = Math.min(100, Math.max(0, Number(newProgress) || 0));
+    const updatedProjects = projects.map((p) => {
+      if (p.id !== id) return p;
+      return {
+        ...p,
+        progress: value,
+        status: value === 100 ? 'finalizados' : 'en-curso',
+      };
+    });
+    saveAndSetProjects(updatedProjects);
   };
 
   return (
@@ -70,6 +97,7 @@ export default function Projects() {
                   <div className="value-placeholder">{formatBudget(p.budget)}</div>
                 </div>
               </div>
+
               <div className="project-progress">
                 <div className="project-progress__labels">
                   <span>Avance</span>
@@ -78,16 +106,36 @@ export default function Projects() {
                 <div className="progress-bar">
                   <div className="progress-bar__fill" style={{ width: `${p.progress}%` }}></div>
                 </div>
+
+                {p.status === 'en-curso' && (
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value={p.progress}
+                    onChange={(e) => handleProgressChange(p.id, e.target.value)}
+                    style={{ width: '100%', marginTop: '0.5rem', cursor: 'pointer', accentColor: 'var(--color-orange)' }}
+                    title="Deslizá para actualizar el avance"
+                  />
+                )}
               </div>
 
               {p.status === 'presupuestos' && (
-                <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'flex-end' }}>
+                <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn--primary"
+                    onClick={() => handleApproveProject(p.id)}
+                  >
+                    ✅ Aprobar a En Curso
+                  </button>
                   <button
                     type="button"
                     className="btn btn--text-danger"
                     onClick={() => handleDeleteProject(p.id)}
                   >
-                    🗑️ Eliminar presupuesto
+                    🗑️ Eliminar
                   </button>
                 </div>
               )}
