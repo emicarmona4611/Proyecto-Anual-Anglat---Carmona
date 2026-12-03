@@ -6,8 +6,13 @@ import Stock from './pages/Stock';
 import Projects from './pages/Projects';
 import Calendar from './pages/Calendar';
 import Contact from './pages/Contact';
+import Login from './pages/Login';
 
 export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    return localStorage.getItem('taller_auth') === 'true';
+  });
+
   const [currentScreen, setScreen] = useState('home');
   const [ownerName, setOwnerName] = useState('Luis Suárez');
   const [shopName, setShopName] = useState('Taller Metalúrgico');
@@ -20,10 +25,24 @@ export default function App() {
     contact: 'Contacto',
   };
 
+  const handleLogin = () => {
+    localStorage.setItem('taller_auth', 'true');
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('taller_auth');
+    setIsAuthenticated(false);
+  };
+
   const handleUpdateProfile = (newOwner, newShop) => {
     setOwnerName(newOwner);
     setShopName(newShop);
   };
+
+  if (!isAuthenticated) {
+    return <Login onLogin={handleLogin} />;
+  }
 
   return (
     <div className="app-layout">
@@ -32,6 +51,7 @@ export default function App() {
         setScreen={setScreen}
         ownerName={ownerName}
         shopName={shopName}
+        onLogout={handleLogout}
       />
 
       <div className="main-wrapper">

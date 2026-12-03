@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function Sidebar({ currentScreen, setScreen, ownerName, shopName }) {
+export default function Sidebar({ currentScreen, setScreen, ownerName, shopName, onLogout }) {
   const navItems = [
     { id: 'home', label: 'Inicio' },
     { id: 'stock', label: 'Cotizador y Stock' },
@@ -31,11 +31,13 @@ export default function Sidebar({ currentScreen, setScreen, ownerName, shopName 
         </ul>
       </nav>
 
-      <div className="sidebar__footer">
+     <div className="sidebar__footer">
         <div className="placeholder-box user-badge">
           {ownerName ? `${ownerName} — dueño` : 'Luis Suárez — dueño'}
         </div>
-        <button className="btn btn--text-danger">Cerrar sesión</button>
+        <button className="btn btn--text-danger" onClick={onLogout}>
+          Cerrar sesión
+        </button>
       </div>
     </aside>
   );
